@@ -1,5 +1,18 @@
 # Änderungsprotokoll
 
+## Version 3.1.0 <Badge type="info" text="16. November 2026" />
+
+* Hinzugefügt: Anzeige der Lizenzinformationen in den Einstellungen
+* Hinzugefügt: Unterstützung für die Rechtsform KdöR
+* Hinzugefügt: Lizenzprüfungen und Aktualisierungen verwenden nun ein eigenes Paket statt individuellem Code
+* Verbessert: Die Information zur Barrierefreiheit listet nur noch Felder auf, die in den Einstellungen auch tatsächlich sichtbar sind
+* Behoben: Multisite: Die netzwerkweit gesetzten Werte werden nun korrekt zusammengeführt
+* Behoben: Das Speichern der Datenschutz-Einstellungen verwirft nicht mehr die Ergebnisse der Systemprüfung
+* Behoben: Der Zeitpunkt der letzten API-Antwort ist nun korrekt
+* Behoben: Warnungen nach einer Neuinstallation sowie bei Empfängern, die keine Liste waren
+* Behoben: Einen PHP-Fehler in PHP ≤ 8.2
+* Entfernt: Die Einstellung „API aktivieren“ hat keinen Zweck mehr (die API wird von den Einstellungen benötigt und ist daher immer aktiv)
+
 ## Version 3.0.5 <Badge type="info" text="12. August 2026" />
 
 * Verbessert: Verwendung der Alert-Rolle bei der Gültigkeitsprüfung

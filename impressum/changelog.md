@@ -1,5 +1,18 @@
 # Changelog
 
+## Version 3.1.0 <Badge type="info" text="November 16, 2026" />
+
+* Added: Display license information in the settings
+* Added: Support for legal entity KdöR
+* Added: License checks and updates now use a dedicated package instead of custom code
+* Improved: Accessibility information only lists fields that are actually visible in the settings
+* Fixed: Multisite: the values set network-wide are now merged correctly
+* Fixed: Saving the privacy settings no longer throws away the system check results
+* Fixed: The time of the last API response is now correct
+* Fixed: Warnings after a fresh installation and recipients that weren't a list
+* Fixed: A PHP error in PHP ≤ 8.2
+* Removed: The setting "Activate API" has no more purpose (the API is required by the settings and thus is always active)
+
 ## Version 3.0.5 <Badge type="info" text="August 12, 2026" />
 
 * Improved: Use alert role for validation notices
