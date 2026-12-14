@@ -134,9 +134,11 @@ string $content Ersetzter Inhalt
 
 Erwartet eine Zeichenfolge.
 
-## `embed_privacy_overlay_character_replacements` <Badge type="info" text="Seit 1.10.0" />
+## `embed_privacy_overlay_character_replacements` <Badge type="danger" text="Entfernt in 1.14.1" />
 
 Durch den Filter `embed_privacy_overlay_character_replacements` können spezielle zu ersetzende Zeichen für `DOMDocument` geändert werden.
+
+Verfügbar seit 1.10.0, entfernt in 1.14.1, da er keinen Zweck mehr erfüllt.
 
 Parameter:  
 array $replacements Aktuelle Ersetzungen

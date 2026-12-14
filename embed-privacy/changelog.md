@@ -1,20 +1,35 @@
 # Changelog
 
+## Version 1.14.1 <Badge type="info" text="December 14, 2026" />
+
+* Security: Validate Elementor YouTube URLs before embedding
+* Security: Don't decode the whole content and replace the embeds safely ([CVE-2026-150852](https://www.cve.org/CVERecord?id=CVE-2026-150852), [CVE-2026-150853](https://www.cve.org/CVERecord?id=CVE-2026-150853))
+* Security: Script elements in Divi dynamic content are no longer allowed, only the overlays of Embed Privacy itself are kept
+* Security: Validate the IDs, domains and image files of downloaded thumbnails
+* Security: Local ActivityPub posts only keep text formatting and don't load any remote resources anymore
+* Security: Harden check for embed URL from the current site
+* Fixed: Local ActivityPub posts with an invalid date or missing data don't cause a fatal error anymore
+* Fixed: Bulk editing or restoring a revision of an embed provider removed its settings
+* Fixed: Losing X/Twitter author names with ampersand
+* Fixed: Embeds in BuddyPress activity replies are now replaced
+* Fixed: Embeds in content loaded dynamically into nested elements can now be enabled
+* Removed: Filter `embed_privacy_overlay_character_replacements`, since it doesn't serve a purpose anymore
+
 ## Version 1.14.0 <Badge type="info" text="August 12, 2026" />
 
 * Added: New attribute `headline_level` for the opt-out shortcode
 * Added: Notice that the link to the privacy policy opens in a new tab
 * Added: Title for video iframes in Elementor
 * Improved: Field descriptions are now programmatically associated with their form controls
-* Improved: Overlay styles are now also applied while an element inside the overlay is focussed
+* Improved: Overlay styles are now also applied while an element inside the overlay is focused
 * Improved: Reduced motion and forced colors preferences are now respected
 * Improved: Support data can now be scrolled via keyboard
-* Improved: The list of embed providers of the opt-out shortcode is now labelled by its headline
+* Improved: The list of embed providers of the opt-out shortcode is now labeled by its headline
 * Improved: The settings page now uses proper section headings
 * Fixed: A stale, invisible button remained after activating an overlay with the mouse
 * Fixed: Activating an overlay via keyboard loaded the embedded content twice and caused a JavaScript error
 * Fixed: Focus was lost after loading an embedded content
-* Fixed: Labelling and keyboard focus handling of the background image field in the admin
+* Fixed: Labeling and keyboard focus handling of the background image field in the admin
 
 ## Version 1.13.0 <Badge type="info" text="July 23, 2026" />
 
@@ -51,7 +66,7 @@
 ## Version 1.12.2 <Badge type="info" text="January 17, 2026" />
 
 * Improved: Dynamic content is now handled more performant
-* Fixed: The current focussed element is no more changed to the first active embed after page load
+* Fixed: The current focused element is no more changed to the first active embed after page load
 
 ## Version 1.12.1 <Badge type="info" text="January 15, 2026" />
 

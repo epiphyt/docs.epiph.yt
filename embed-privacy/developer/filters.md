@@ -134,9 +134,11 @@ string $content Replaced content
 
 Expects a string.
 
-## `embed_privacy_overlay_character_replacements` <Badge type="info" text="Since 1.10.0" />
+## `embed_privacy_overlay_character_replacements` <Badge type="danger" text="Removed in 1.14.1" />
 
 Through the filter `embed_privacy_overlay_character_replacements` special character replacements for `DOMDocument` can be changed.
+
+Available since 1.10.0, removed in 1.14.1, since it doesn't serve a purpose anymore.
 
 Parameters:
 array $replacements Current replacements
