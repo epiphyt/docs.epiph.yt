@@ -2,17 +2,17 @@
 
 ## Version 1.14.1 <Badge type="info" text="14. Dezember 2026" />
 
-* Sicherheit: YouTube-URLs aus Elementor werden vor dem Einbetten validiert
+* Sicherheit: YouTube-URLs aus Elementor werden vor dem Einbetten überprüft
 * Sicherheit: Der gesamte Inhalt wird nicht mehr dekodiert und eingebettete Inhalte werden sicher ersetzt ([CVE-2026-150852](https://www.cve.org/CVERecord?id=CVE-2026-150852), [CVE-2026-150853](https://www.cve.org/CVERecord?id=CVE-2026-150853))
-* Sicherheit: Script-Elemente in dynamischen Inhalten von Divi sind nicht mehr erlaubt, nur die Overlays von Embed Privacy selbst bleiben erhalten
-* Sicherheit: Validierung der IDs, Domains und Bilddateien heruntergeladener Vorschaubilder
+* Sicherheit: Skript-Elemente in dynamischen Inhalten von Divi sind nicht mehr erlaubt, nur die Overlays von Embed Privacy selbst bleiben erhalten
+* Sicherheit: Überprüfung der IDs, Domains und Bilddateien heruntergeladener Vorschaubilder
 * Sicherheit: Lokale ActivityPub-Beiträge behalten nur noch Textformatierungen und laden keine externen Ressourcen mehr
 * Sicherheit: Gehärtete Prüfung, ob eine Embed-URL von der aktuellen Website stammt
 * Behoben: Lokale ActivityPub-Beiträge mit ungültigem Datum oder fehlenden Daten verursachen keinen fatalen Fehler mehr
 * Behoben: Die Massenbearbeitung oder das Wiederherstellen einer Revision eines Embed-Anbieters entfernte dessen Einstellungen
-* Behoben: Verlust von X/Twitter-Autorennamen mit kaufmännischem Und (&)
+* Behoben: Fehlen von X/Twitter-Autorennamen mit kaufmännischem Und (&)
 * Behoben: Eingebettete Inhalte in Antworten auf BuddyPress-Aktivitäten werden nun ersetzt
-* Behoben: Eingebettete Inhalte in dynamisch in verschachtelte Elemente geladenen Inhalten können nun aktiviert werden
+* Behoben: Eingebettete Inhalte in dynamischen, verschachtelten Elementen können nun aktiviert werden
 * Entfernt: Filter `embed_privacy_overlay_character_replacements`, da er keinen Zweck mehr erfüllt
 
 ## Version 1.14.0 <Badge type="info" text="12. August 2026" />
