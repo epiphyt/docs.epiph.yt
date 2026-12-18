@@ -1,5 +1,27 @@
 # Änderungsprotokoll für Form Block Pro
 
+## Version 1.6.0 <Badge type="info" text="18. Dezember 2026" />
+
+* Hinzugefügt: Statistiken unter **Werkzeuge > Formularübermittlungen**, die anzeigen, wie viele Formularanfragen erfolgreich waren, fehlgeschlagen sind oder vom Spamschutz abgelehnt wurden
+* Hinzugefügt: Option, um die E-Mails zu Formularübermittlungen im Hintergrund zu versenden
+* Hinzugefügt: Hochgeladene Dateien zu Formularen können nun in den Einstellungen gelöscht werden
+* Hinzugefügt: Die Lizenz-Einstellungen zeigen nun an, ob die Lizenz auf dieser Website aktiv ist und wie viele Aktivierungen noch übrig sind
+* Hinzugefügt: Hinweis im Backend, wenn keine Lizenzdaten eingegeben wurden, da ohne sie keine Aktualisierungen verfügbar sind
+* Hinzugefügt: Unterstützung für den neuen Block für Radio-Button-Gruppen von Form Block in Abschnitten und Wiederholungsfeldern
+* Verbessert: In einer Multisite müssen die Lizenzdaten nur noch einmal eingegeben werden und gelten dann für alle Websites
+* Behoben: Formulare mit einem Datums-, Monats-, Wochen- oder Zahlenfeld innerhalb eines Wiederholungsfelds konnten beim Absenden fehlschlagen
+* Behoben: Formulare konnten nicht abgesendet werden, wenn ein Pflichtfeld innerhalb eines Abschnitts oder Wiederholungsfelds durch eine Abhängigkeit ausgeblendet war
+* Behoben: Alle hochgeladenen Dateien wurden abgelehnt, wenn in einem Formular nur eine der beiden maximalen Upload-Größen (insgesamt oder pro Datei) festgelegt war
+* Behoben: Texte mit Zeilenumbrüchen konnten als zu lang abgelehnt werden, obwohl sie die erlaubte Länge eingehalten haben
+* Behoben: Mehrere durch Komma getrennte E-Mail-Adressen wurden in E-Mail-Feldern abgelehnt, die mehrere Adressen erlauben
+* Behoben: In einer Multisite blieben nach der Deinstallation des Plugins einige Lizenzdaten zurück
+* Sicherheit: Über Links können nur noch Felder vorausgefüllt werden, für die das aktiviert wurde
+* Sicherheit: Die Vorgaben eines Felds, beispielsweise ein Muster oder der minimale und maximale Wert, können nicht mehr durch manipulierte Übermittlungen umgangen werden
+* Sicherheit: Abhängigkeiten von Feldern innerhalb von Abschnitten und Wiederholungsfeldern werden nun auch vom Server überprüft
+* Sicherheit: Strengere Handhabung von individuellen Umleitungsseiten und individuellen Erfolgsmeldungen, um das Ausführen von Schadcode zu verhindern
+* Sicherheit: In einer Multisite können nur noch Netzwerk-Administratoren die Lizenzdaten sehen und ändern
+* Aktualisiert: PHP-Anforderung geändert von Mindestversion 7.4 auf 8.1
+
 ## Version 1.5.1 <Badge type="info" text="12. August 2026" />
 
 * Verbessert: Wiederholungs-Elemente werden jetzt gruppiert und ihrem Löschen-Button zugeordnet

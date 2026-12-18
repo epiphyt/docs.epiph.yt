@@ -223,6 +223,17 @@ string	$template Das aktuelle Template
 
 Erwartet eine Zeichenfolge.
 
+### `form_block_pro_repeater_add_button_icon` <Badge type="info" text="Seit Form Block Pro 1.5.1" />
+
+Über den Filter `form_block_pro_repeater_add_button_icon` kann das Icon des „Element hinzufügen“-Buttons in Wiederholungsfeldern geändert werden.
+
+Parameter:  
+string	$icon Aktuelles Icon-Markup  
+mixed[]	$block Blockdaten  
+string	$block_content Block-Inhalt  
+
+Erwartet eine Zeichenfolge.
+
 ## Formulardaten
 
 ### `form_block_empty_nonce`
@@ -574,6 +585,25 @@ array	$email_sent Liste an E-Mail-Adressen und ob sie versendet wurden
 string	$email_text Der versendete E-Mail-Text  
 array	$attachments Die versendeten Anhänge  
 
+### `form_block_pro_queue_emails` <Badge type="info" text="Seit Form Block Pro 1.6.0" />
+
+Über den Filter `form_block_pro_queue_emails` kann geändert werden, ob die E-Mails einer Übermittlung im Hintergrund per WP-Cron versendet werden.
+
+Parameter:  
+bool	$is_enabled Ob E-Mails zu Übermittlungen per WP-Cron versendet werden  
+string	$form_id Die Formular-ID  
+
+Erwartet einen bool’schen Wert.
+
+### `form_block_pro_sent_queued_email` <Badge type="info" text="Seit Form Block Pro 1.6.0" />
+
+Die Action `form_block_pro_sent_queued_email` feuert, nachdem versucht wurde, eine E-Mail aus der Warteschlange zu versenden.
+
+Parameter:  
+bool	$is_sent Ob die E-Mail versendet wurde  
+array	$arguments Die Argumente für `wp_mail()`  
+int		$attempt Die Nummer des aktuellen Versuchs  
+
 ### `form_block_create_submission_data` <Badge type="info" text="Seit Form Block 1.7.0" />
 
 Über den Filter `form_block_create_submission_data` können Daten vor der Erstellung einer Übermittlung geändert werden.
@@ -666,7 +696,53 @@ Die Action `form_block_settings_page` feuert, nach den allgemeinen Einstellungen
 
 Die Action `form_block_pro_license_page` feuert, nach den allgemeinen Lizenz-Feldern von Form Block im Lizenz-Tab.
 
+### `form_block_pro_statistics_types` <Badge type="info" text="Seit Form Block Pro 1.6.0" />
+
+Über den Filter `form_block_pro_statistics_types` können die Anfragetypen der Statistiken geändert werden. Damit lassen sich Anfragen zählen, die von einem eigenen Mechanismus abgelehnt werden, oder Titel und Farbe eines vorhandenen Typs ändern.
+
+Der Schlüssel eines Typs identifiziert ihn in der Datenbank. Er muss eindeutig sein, darf später nicht geändert werden und nicht länger als 50 Zeichen sein. Jeder Typ unterstützt diese optionalen Werte:
+
+* `color`: Eine beliebige CSS-Farbe des Typs im Diagramm, standardmäßig Grau.
+* `hook`: Name einer Action, die feuert, wenn eine Anfrage abgelehnt wurde.
+* `title`: Titel des Typs im Diagramm, standardmäßig sein Schlüssel.
+
+Der Filter muss vor der Action `init` mit Priorität 20 hinzugefügt werden.
+
+```php
+add_filter( 'form_block_pro_statistics_types', static function( array $types ): array {
+	$types['my-captcha'] = [
+		'color' => '#0e7490',
+		'hook' => 'my_captcha_failed',
+		'title' => __( 'My captcha', 'my-plugin' ),
+	];
+	
+	return $types;
+} );
+```
+
+Parameter:  
+array	$types Anfragetypen  
+
+Erwartet ein Array.
+
 ## Module
+
+### `form_block_date_picker_settings` <Badge type="info" text="Seit Form Block 1.9.0" />
+
+Über den Filter `form_block_date_picker_settings` können die Einstellungen der Datumsauswahl geändert werden. Alle verfügbaren Einstellungen stehen in der [Dokumentation der Apex-4X-Datumsauswahl](https://whatsock.com/Templates/Datepickers/index.htm).
+
+Parameter:  
+array	$settings Einstellungen der Datumsauswahl  
+
+Erwartet ein Array.
+
+### `form_block_disallowed_keys_triggered` <Badge type="info" text="Seit Form Block 1.9.0" />
+
+Die Action `form_block_disallowed_keys_triggered` feuert, wenn eine Übermittlung abgelehnt wird, weil sie einen Begriff der Sperrliste enthält.
+
+Parameter:  
+string	$form_id Die Formular-ID  
+string	$key Der gefundene Begriff der Sperrliste  
 
 ### `form_block_flood_control_triggered` <Badge type="info" text="Seit Form Block 1.8.0" />
 

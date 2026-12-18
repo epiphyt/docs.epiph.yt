@@ -1,5 +1,27 @@
 # Changelog for Form Block Pro
 
+## Version 1.6.0 <Badge type="info" text="December 18, 2026" />
+
+* Added: Statistics in **Tools > Form Submissions** that show how many form requests were successful
+* Added: Option to send the emails of form submissions in the background
+* Added: Delete uploaded files of forms in the settings
+* Added: The license settings now display whether the license is active on this site and how many activations are left
+* Added: Notice in the backend if no license data has been entered, since updates are not available without it
+* Added: Support for the new radio group block of Form Block in sections and repeaters
+* Improved: In a multisite, the license data now only needs to be entered once and applies to all sites
+* Fixed: Forms with a date, month, week, or number field inside a repeater could fail on submission
+* Fixed: Forms could not be submitted if a required field inside a section or repeater was hidden by a dependency
+* Fixed: All uploaded files were rejected if only one of the two maximum upload sizes (in total or per file) was set in a form
+* Fixed: Texts with line breaks could be rejected as too long, even though they were within the allowed length
+* Fixed: Multiple email addresses separated by comma were rejected in email fields that allow multiple addresses
+* Fixed: In a multisite, some license data was left behind after uninstalling the plugin
+* Security: Links can now only prefill fields for which this has been enabled
+* Security: The rules of a field, e.g. its pattern or its minimum and maximum value, can no longer be bypassed by manipulated submissions
+* Security: Dependencies of fields inside of sections and repeaters are now also checked by the server
+* Security: Stricter handling of custom redirect pages and custom success messages to prevent executing malicious code
+* Security: In a multisite, only network administrators can now view and change the license data
+* Updated: PHP requirement changed from minimum version 7.4 to 8.1
+
 ## Version 1.5.1 <Badge type="info" text="August 12, 2026" />
 
 * Improved: Repeater items are now grouped and associated to their remove button

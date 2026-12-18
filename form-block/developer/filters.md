@@ -223,6 +223,17 @@ string	$template The current template
 
 Expects a string.
 
+### `form_block_pro_repeater_add_button_icon` <Badge type="info" text="Since Form Block Pro 1.5.1" />
+
+Through the filter `form_block_pro_repeater_add_button_icon` the icon of the "Add item" button in repeater fields can be filtered.
+
+Parameters:  
+string	$icon Current icon markup  
+mixed[]	$block Block data  
+string	$block_content Block content  
+
+Expects a string.
+
 ## Form data
 
 ### `form_block_empty_nonce`
@@ -574,6 +585,25 @@ array	$email_sent List of emails and whether they were sent
 string	$email_text The sent email text  
 array	$attachments The sent attachments  
 
+### `form_block_pro_queue_emails` <Badge type="info" text="Since Form Block Pro 1.6.0" />
+
+Through the filter `form_block_pro_queue_emails` the value whether the emails of a submission are sent in the background via WP-Cron can be filtered.
+
+Parameters:  
+bool	$is_enabled Whether submission emails are sent via WP-Cron  
+string	$form_id The form ID  
+
+Expects a boolean.
+
+### `form_block_pro_sent_queued_email` <Badge type="info" text="Since Form Block Pro 1.6.0" />
+
+The action `form_block_pro_sent_queued_email` fires after trying to send a queued email.
+
+Parameters:  
+bool	$is_sent Whether the email has been sent  
+array	$arguments The `wp_mail()` arguments  
+int		$attempt The number of the current attempt  
+
 ### `form_block_create_submission_data` <Badge type="info" text="Since Form Block 1.7.0" />
 
 Through the filter `form_block_create_submission_data` the data before creating a submission can be filtered.
@@ -666,7 +696,53 @@ The action `form_block_settings_page` fires after the general Form Block setting
 
 The action `form_block_pro_license_page` fires after the general Form Block Pro license in the license tab.
 
+### `form_block_pro_statistics_types` <Badge type="info" text="Since Form Block Pro 1.6.0" />
+
+Through the filter `form_block_pro_statistics_types` the request types of the statistics can be filtered. Use it to count requests that are rejected by a custom mechanism or to change the title or color of an existing type.
+
+The key of each type identifies it in the database. It must be unique, must not be changed later and must not be longer than 50 characters. Each type supports these optional values:
+
+* `color`: Any CSS color of the type in the chart, gray by default.
+* `hook`: Name of an action that fires if a request has been rejected.
+* `title`: Title of the type in the chart, its key by default.
+
+The filter must be added before the action `init` with priority 20.
+
+```php
+add_filter( 'form_block_pro_statistics_types', static function( array $types ): array {
+	$types['my-captcha'] = [
+		'color' => '#0e7490',
+		'hook' => 'my_captcha_failed',
+		'title' => __( 'My captcha', 'my-plugin' ),
+	];
+	
+	return $types;
+} );
+```
+
+Parameters:  
+array	$types Request types  
+
+Expects an array.
+
 ## Modules
+
+### `form_block_date_picker_settings` <Badge type="info" text="Since Form Block 1.9.0" />
+
+Through the filter `form_block_date_picker_settings` the settings of the date picker can be filtered. See the [Apex 4X date picker documentation](https://whatsock.com/Templates/Datepickers/index.htm) for all available settings.
+
+Parameters:  
+array	$settings Date picker settings  
+
+Expects an array.
+
+### `form_block_disallowed_keys_triggered` <Badge type="info" text="Since Form Block 1.9.0" />
+
+The action `form_block_disallowed_keys_triggered` fires when a submission is rejected because it contains a disallowed key.
+
+Parameters:  
+string	$form_id The form ID  
+string	$key The matching disallowed key  
 
 ### `form_block_flood_control_triggered` <Badge type="info" text="Since Form Block 1.8.0" />
 
