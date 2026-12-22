@@ -1,5 +1,9 @@
 # Änderungsprotokoll
 
+## Version 1.14.2 <Badge type="info" text="22. Dezember 2026" />
+
+* Sicherheit: Der Parameter `post_id` ist bei offiziellen oEmbeds nicht mehr erlaubt und ansonsten auf den Inhaltstyp „Embed-Anbieter“ von Embed Privacy beschränkt ([CVE-2026-152558](https://www.cve.org/CVERecord?id=CVE-2026-152558))
+
 ## Version 1.14.1 <Badge type="info" text="14. Dezember 2026" />
 
 * Sicherheit: YouTube-URLs aus Elementor werden vor dem Einbetten überprüft
